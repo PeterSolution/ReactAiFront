@@ -2,12 +2,13 @@ import React, { useState } from 'react';
 import type { ApiConfigType } from '../../Data/backEndConnection';
 import './LoginComponent.css';
 import { createRoot } from 'react-dom/client'
-import { User,User } from '../../Interfaces/LoginConfirm';
+import type {UserModel,ApiResponse} from '../../Interfaces/LoginConfirm';
+//import { User } from '../../Interfaces/LoginConfirm';
 
 
 interface LoginPanelProps {
   apiConfig: ApiConfigType;
-  onLoginSuccess: (userData: any) => void;
+  onLoginSuccess: (user:UserModel) => void;
 }
 
 export const LoginPanel: React.FC<LoginPanelProps> = ({ apiConfig, onLoginSuccess }) => {
@@ -26,18 +27,19 @@ export const LoginPanel: React.FC<LoginPanelProps> = ({ apiConfig, onLoginSucces
           'Content-Type': 'application/json',
         }
       });
-
-      const data = await response.json();
-
+      
+      const data:ApiResponse = await response.json();
+      console.log(data);
       if (response.ok) {
         // Zapisz token do localStorage (opcjonalnie)
-        if (data.token) {
-          localStorage.setItem('authToken', data.token);
+        console.log(data.success);
+        if(data.success==true){
+          onLoginSuccess(data.user!);
         }
-        onLoginSuccess(data);
       } 
     } catch (err) {
-      console.error('Błąd połączenia:', err);
+      console.error("Błąd połączenia:", err);
+
     } finally {
       setLoading(false);
     }

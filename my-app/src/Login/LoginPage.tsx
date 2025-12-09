@@ -1,27 +1,28 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { LoginPanel } from './Components/LoginComponent';
 import ApiConfig from '../Data/backEndConnection';
+import { useNavigate } from 'react-router-dom';
+import type { UserModel } from '../Interfaces/LoginConfirm';
 
 function LoginPage() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const [userData, setUserData] = useState<any>(null);
+    const [userData, setUserData] = useState<UserModel | null>(null);
 
-    const handleLoginSuccess = (data: any) => {
+    const navigate = useNavigate();
+    
+    const handleLoginSuccess = (data: UserModel) => {
         console.log('Zalogowano:', data);
         setUserData(data);
         setIsLoggedIn(true);
-        // Tutaj możesz dodać przekierowanie lub inne akcje
     };
 
-    if (isLoggedIn) {
-        return (
-            <div style={{ padding: '40px', textAlign: 'center' }}>
-                <h1>Witaj, {userData?.user.name}!</h1>
-                <p>Zalogowano pomyślnie</p>
-                <button onClick={() => setIsLoggedIn(false)}>Wyloguj</button>
-            </div>
-        );
-    }
+    // To się wykona gdy isLoggedIn zmieni się na true
+    useEffect(() => {
+        if (isLoggedIn) {
+            console.log('Przekierowuję do dashboard...');
+            navigate('/dashboard', {state:{user: userData}});
+        }
+    }, [isLoggedIn, navigate]);
 
     return (
         <LoginPanel 

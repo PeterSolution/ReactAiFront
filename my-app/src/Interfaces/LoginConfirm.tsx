@@ -1,4 +1,4 @@
-export interface User {
+export interface UserModel {
   id: number;
   name: string;
   email: string;
@@ -6,5 +6,6 @@ export interface User {
 
 export interface ApiResponse {
   success: boolean;
-  user: User;
+  user?: UserModel;
+  message?: string;
 }
